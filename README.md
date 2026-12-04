@@ -11,6 +11,8 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `core/ww.h`, `core/log.c` | `ww_log`, printf-style lines to the host's `wc_log` | SMALL PARTS `ds_log` |
 | `hud/cv.h`, `hud/cv.cpp` | an HTML canvas 2D context in C over canvas_ity, blending in sRGB as browsers do | identical in five games |
 | `gfx/batch.h`, `gfx/batch.c` | static batching: static opaque meshes that share a material merge into one draw | identical in three games |
+| `gfx/present.h`, `gfx/present.c` | the finished frame at the screen's size: the 16:9 output a host asks for (the station's 1920x1080), drawn up with a Catmull-Rom filter | identical in five games |
+| `gfx/look.h`, `gfx/look.c` | a game's own last pass (a PS1 dither, a PS2 bloom): the game gives the fragment shader, wasmwright draws it | SMALL PARTS and KEYHOLDER `present_retro` |
 | `three/three.c.patch` | the three.c patch: 16 lights per type, hex light counts in state names | identical in three games |
 | `web/host-bundle.js` | wasmcart's web host, bundled for the one-file player page | identical in four games |
 | `third_party/canvas_ity/` | canvas_ity 1.00 by Andrew Kensler (ISC) | |
@@ -22,7 +24,8 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 WW="$ROOT/third_party/wasmwright"
 em++ -c "$WW/hud/cv.cpp" -o "$GOBJ/cv.o" $OPT -std=c++17 -fno-exceptions -fno-rtti -ffp-contract=off \
   -I "$WW/hud" -I "$WW/third_party/canvas_ity" -I "$WASMCART/include"
-emcc ... -I "$WW/core" -I "$WW/hud" -I "$WW/gfx" "$WW/core/log.c" "$WW/gfx/batch.c" ...
+emcc ... -I "$WW/core" -I "$WW/hud" -I "$WW/gfx" "$WW/core/log.c" "$WW/gfx/batch.c" \
+  "$WW/gfx/present.c" "$WW/gfx/look.c" ...
 git -C "$THREE" apply "$WW/three/three.c.patch"
 ```
 

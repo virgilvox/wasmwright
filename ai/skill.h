@@ -6,7 +6,9 @@
  * person is in the match. ww_seen gives the honest form of reaction delay:
  * the brain reads the world from a ring of the game's snapshots, react
  * frames old, so a rookie answers what happened a moment ago.
- * Generalised from our brawlers and bot games. */
+ * Generalised from our brawlers and bot games: the levels are COFFEE & KILL's
+ * cpu_level, the ring RED TAG RUMBLE's bot perception; YEEHAW YOKOZUNA,
+ * KEYHOLDER and DO-OCRACY had their own versions. */
 #ifndef WW_SKILL_H
 #define WW_SKILL_H
 #include <stddef.h>

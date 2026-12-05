@@ -9,7 +9,9 @@
  * a little longer), so the rest of a brawl keeps moving; name none and the
  * whole game freezes. Shake, flash and rumble scale by the player's comfort
  * settings, and shake can be off entirely.
- * Generalised from our brawlers, KEYHOLDER among them. */
+ * Generalised from our brawlers: the band table and shake are RED TAG RUMBLE's
+ * (juice.h), the scoped freeze KEYHOLDER's; COFFEE & KILL and YEEHAW YOKOZUNA
+ * had their own versions. */
 #ifndef WW_HIT_H
 #define WW_HIT_H
 #include <stdbool.h>

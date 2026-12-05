@@ -3,7 +3,7 @@
 #include "dmath.h"
 #include <string.h>
 
-/* stop frames, punch, shake, flash, sparks, chips, rumble lo, hi, ms, sfx */
+/* RED TAG RUMBLE's table: stop frames, punch, shake, flash, sparks, chips, rumble lo, hi, ms, sfx */
 const ww_hit_band WW_HIT_BANDS[WW_BAND_COUNT] = {
   { 0, 0.05f, 0.06f, 0.30f, 6, 0, 0.2f, 0.0f, 60, 0 },
   { 2, 0.09f, 0.12f, 0.50f, 12, 2, 0.4f, 0.2f, 80, 0 },

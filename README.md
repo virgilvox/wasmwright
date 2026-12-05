@@ -18,9 +18,9 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `water/ripples.h`, `water/ripples.c` | wakes, splashes and rain on a height field that follows the player, asleep when flat | cartwheel-engine |
 | `vehicle/track.h`, `vehicle/track.c` | a course from a piece list (straights, banked turns, loops, corkscrews, jumps, forks), a sample a metre, circuits closed by a solve; locate a point, curvature for AI | cartwheel racer |
 | `vehicle/car.h`, `vehicle/car.c` | wheeled vehicles on a `ww_body`: raycast suspension, a friction circle tyre that carves and drifts, handbrake; the ground is the game's | cartwheel vehicle3d |
-| `juice/hit.h`, `juice/hit.c` | hit feel from one band table: scoped hit stop, camera punch and shake, flash, sparks and rumble counts, slow motion; scaled by comfort settings | our brawlers |
-| `ai/skill.h`, `ai/skill.c` | CPU difficulty as numbers (react, block, dodge, aggression, combo, punish, aim) with blends, and a perception ring so a bot sees the world late | our brawlers and bot games |
-| `ai/utility.h`, `ai/utility.c` | a brain that scores every goal and picks the best, with stickiness, job reservation and staggered thinks | our bot games |
+| `juice/hit.h`, `juice/hit.c` | hit feel from one band table: scoped hit stop, camera punch and shake, flash, sparks and rumble counts, slow motion; scaled by comfort settings | RED TAG RUMBLE, KEYHOLDER, COFFEE & KILL |
+| `ai/skill.h`, `ai/skill.c` | CPU difficulty as numbers (react, block, dodge, aggression, combo, punish, aim) with blends, and a perception ring so a bot sees the world late | COFFEE & KILL, RED TAG RUMBLE |
+| `ai/utility.h`, `ai/utility.c` | a brain that scores every goal and picks the best, with stickiness, job reservation and staggered thinks | RED TAG RUMBLE, DO-OCRACY |
 | `ai/token.h`, `ai/token.c` | attack tokens: a crowd takes turns, a few swinging at once | KEYHOLDER |
 | `vehicle/kart.h`, `vehicle/kart.c` | arcade kart handling on `car`: drift charge levels and release boosts, slipstream, close pass boosts, rocket starts, surface grip, road gravity through loops, arcade stability; six karts as data | cartwheel racer |
 | `vehicle/race.h`, `vehicle/race.c` | a race on a track: progress, laps, best lap, finish, places, catch up, the road under each kart, the road as ground | cartwheel racer |
@@ -34,7 +34,7 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `three/three.c.patch` | the three.c patch: 16 lights per type, hex light counts in state names | identical in three games |
 | `web/host-bundle.js` | wasmcart's web host, bundled for the one-file player page | identical in four games |
 | `third_party/canvas_ity/` | canvas_ity 1.00 by Andrew Kensler (ISC) | |
-| `tools/shot.mjs` | the headless rig: plays a cart in wasmcart's Node host on native GL with a seeded input script (pads, keys, mouse) and writes PNG frames, WAVs and saves; run from the game's folder | six copies merged; SMALL PARTS plus KEYHOLDER's mouse codes and pointer input |
+| `tools/shot.mjs` | the headless rig: plays a cart in wasmcart's Node host on native GL with a seeded input script (pads, keys, mouse) and writes PNG frames, WAVs and saves; run from the game's folder | six copies merged; SMALL PARTS plus KEYHOLDER's mouse codes and COFFEE & KILL's pointer input |
 | `tools/lint.mjs` | the house writing rules: no em dashes, no double hyphen as a dash, no emoji | new |
 
 ## Using it in a game's build

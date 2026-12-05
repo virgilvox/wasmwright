@@ -6,7 +6,8 @@
  * near equal choices, and a goal may reserve its target so two bots do not
  * chase the same job. Brains think a few times a second, staggered so a
  * crowd does not all think on one frame; steering runs every frame between.
- * Generalised from our bot games. */
+ * Generalised from RED TAG RUMBLE's bots (scores and stickiness) and
+ * DO-OCRACY's (job reservation). */
 #ifndef WW_UTILITY_H
 #define WW_UTILITY_H
 #include <stdbool.h>

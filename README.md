@@ -37,4 +37,4 @@ A game moved onto a wasmwright module builds into its own folder beside its old 
 
 ## Licence
 
-Private until two games run on it, then public under MIT (`LICENSE`). canvas_ity keeps its own ISC licence, in its header.
+MIT (`LICENSE`). canvas_ity keeps its own ISC licence, in its header.

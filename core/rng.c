@@ -1,5 +1,8 @@
-/* rng.c: mulberry32 streams (rng.h), the same generator as the jsgame
- * templates' sim.js, so a C port of a JS prototype draws the same numbers. */
+/* rng.c: mulberry32 streams (rng.h). It is the jsgame templates' sim.js
+ * generator: a stream made with no name gives sim.js's mulberry32(seed)
+ * words from ww_rng_u32. Floats keep 24 bits (sim.js divides all 32) and
+ * ww_rng_int takes a remainder, so a port that needs JS's exact floats or
+ * floor(random() * n) should build them from ww_rng_u32. */
 #include "rng.h"
 
 static uint32_t fnv1a(const char *s) {

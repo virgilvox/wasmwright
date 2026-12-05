@@ -19,12 +19,13 @@ int main(void) {
 
   /* idle: it floats where it was put */
   ww_boat idle = run(&calm, (ww_boat_input){ 0 }, 5);
-  CHECK(idle.body.pos.y > -0.6f && idle.body.pos.y < 0.4f);
+  /* the runabout floats with 35% of its 0.7 m hull under: its centre 0.35 - 0.245 = 0.105 m above the water */
+  CHECK_NEAR(idle.body.pos.y, 0.105, 0.03);
   CHECK(ww_v3_len(idle.body.vel) < 0.2f);
 
   /* full ahead: it gets up to racing speed along its heading, and boost is faster */
   ww_boat go = run(&calm, (ww_boat_input){ .throttle = 1 }, 8);
-  CHECK(go.speed > 14 && go.speed < 17); /* the runabout's 16 m/s top speed, less a little */
+  CHECK(go.speed > 15.5f && go.speed < 16.5f); /* the runabout's 16 m/s top speed */
   CHECK(go.body.pos.z > 40);
   CHECK(go.body.pos.x * go.body.pos.x < 1);
   ww_boat fast = run(&calm, (ww_boat_input){ .throttle = 1, .boost = 1 }, 8);
@@ -33,7 +34,7 @@ int main(void) {
   /* steering right at speed turns it right and it carves: little sideways slip */
   ww_boat turn = run(&calm, (ww_boat_input){ .throttle = 1, .steer = 1 }, 4);
   ww_v3 f = ww_boat_forward(&turn);
-  CHECK(f.x < -0.2f || f.x > 0.2f);
+  CHECK(f.x < -0.2f); /* right of +z is -x */
   ww_v3 side = ww_v3_(f.z, 0, -f.x);
   float slip = ww_v3_dot(turn.body.vel, side);
   CHECK(slip * slip < 0.0625f * turn.speed * turn.speed); /* under a quarter of the forward speed */

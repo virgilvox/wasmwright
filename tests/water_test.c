@@ -45,15 +45,17 @@ int main(void) {
   CHECK(s.normal[1] > 0.5f);
   CHECK_NEAR(s.normal[0] * s.normal[0] + s.normal[1] * s.normal[1] + s.normal[2] * s.normal[2], 1, 1e-5);
 
-  /* buoyancy: a light crate floats at its draft in calm water, a heavy one sinks */
+  /* buoyancy: a light crate floats at its draft in calm water, a heavy one sinks. At density 400 the eight probes
+   * (a quarter of the height deep) carry it with the bottom four 80% wet: the bottom probes 0.2 m under, its centre at
+   * 0.45 - 0.2 = 0.25 */
   float sub;
-  float light = float_box(500, &calm, 12, NULL, &sub);
-  CHECK(light > -0.2f && light < 0.2f); /* half its 1 m height under */
-  CHECK(sub > 0.2f && sub < 0.9f);
+  float light = float_box(400, &calm, 12, NULL, &sub);
+  CHECK_NEAR(light, 0.25, 0.03);
+  CHECK_NEAR(sub, 0.4, 0.03);
   CHECK(float_box(2000, &calm, 6, NULL, NULL) < -1.5f);
 
   /* on a swell it rides the waves, and one seed of time gives the same bits twice */
-  float a = float_box(500, &sea, 10, NULL, NULL), b = float_box(500, &sea, 10, NULL, NULL);
+  float a = float_box(400, &sea, 10, NULL, NULL), b = float_box(400, &sea, 10, NULL, NULL);
   CHECK(a == b);
   CHECK(a > -1 && a < 1);
 

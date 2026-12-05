@@ -11,7 +11,7 @@ float ww_clock_time(const ww_clock *c) { return (float)c->frame * WW_STEP_DT; }
 
 int ww_after(ww_clock *c, float seconds, ww_timer_fn fn, void *user) {
   if (c->ntimers >= WW_TIMERS) return 0;
-  uint32_t steps = (uint32_t)(seconds * WW_STEP_HZ + 0.5f);
+  uint32_t steps = seconds > 0 ? (uint32_t)(seconds * WW_STEP_HZ + 0.5f) : 0;
   if (steps < 1) steps = 1;
   int i = c->ntimers++;
   c->timers[i].at = c->frame + steps;

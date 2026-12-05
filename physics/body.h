@@ -13,6 +13,7 @@ typedef struct {
   ww_quat rot;
   ww_v3 angvel;      /* world, rad/s */
   ww_v3 force, torque; /* gathered this step; cleared by ww_body_step */
+  float linear_damping, angular_damping; /* per second, as Box3D: v /= 1 + dt * damping; 0 off */
 } ww_body;
 
 /* a solid box of the given mass and full size; at the origin, at rest */

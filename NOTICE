@@ -6,6 +6,11 @@ cartwheel-engine
   Copyright (c) 2026 Luis Montes
   MIT License
 
+cartwheel-examples (the racer: tracks, karts, races, CPU drivers)
+  https://github.com/monteslu/cartwheel-examples
+  Copyright (c) 2026 Luis Montes
+  MIT License
+
 canvas_ity
   Copyright (c) 2022 Andrew Kensler
   ISC License (in third_party/canvas_ity/canvas_ity.hpp)

@@ -25,12 +25,15 @@ void ww_boat_init(ww_boat *b, const ww_boat_def *def, ww_v3 pos, float heading) 
   ww_sincos(heading * 0.5f, &s, &c);
   b->body.rot = (ww_quat){ 0, s, 0, c };
   ww_buoy_box(&b->buoy, def->size);
-  /* a hull's displacement puts it draft deep at rest: weight = density g volume_under */
-  b->buoy.volume = def->mass / (1000.0f * (def->draft > 0.05f ? def->draft : 0.05f));
+  /* the probes sit 5% of the hull's height above its bottom and run wet over its whole height, so at a waterline
+   * draft up the hull the bottom four read draft - 0.05 and the top four nothing: the mean wet share at rest */
+  b->rest_wet = (def->draft - 0.05f) * 0.5f;
+  if (b->rest_wet < 0.02f) b->rest_wet = 0.02f;
+  b->buoy.volume = def->mass / (1000.0f * b->rest_wet);
   b->buoy.probe_depth = def->size.y;
   /* heave and roll are damped by the water; along the surface the keel and the hull's drag take over */
   b->buoy.linear_drag = def->mass * 1.5f;
-  b->buoy.flat_drag = 0.01f;
+  b->buoy.flat_drag = 0;
   b->buoy.angular_drag = def->mass * 2.0f;
   b->prop_wet = 0;
   b->speed = 0;
@@ -59,13 +62,14 @@ void ww_boat_step(ww_boat *b, ww_boat_input in, const ww_wave_eval *waves, ww_ri
     float t = in.throttle > 1 ? 1 : in.throttle < -1 ? -1 : in.throttle;
     float push = t >= 0 ? t * d->thrust * (in.boost ? d->boost : 1) : t * d->thrust * d->reverse;
     ww_body_force_at(body, ww_v3_scale(fwd, push), stern);
-    /* the rudder: side force at the stern, growing with the water flowing past it (astern turns the other way) */
+    /* the rudder: side force at the stern, growing with the water flowing past it (astern turns the other way).
+     * side is the boat's left; steering right swings the stern left, so the bow comes round to the right */
     float st = in.steer > 1 ? 1 : in.steer < -1 ? -1 : in.steer;
-    ww_body_force_at(body, ww_v3_scale(side, -st * d->rudder * b->speed), stern);
+    ww_body_force_at(body, ww_v3_scale(side, st * d->rudder * b->speed), stern);
   }
   /* in the water: the keel resists sliding sideways, the hull's drag grows with speed squared
    * (so thrust and drag meet at top_speed), and the water damps spinning */
-  float in_water = b->buoy.submerged * 5 > 1 ? 1 : b->buoy.submerged * 5;
+  float in_water = b->buoy.submerged / b->rest_wet > 1 ? 1 : b->buoy.submerged / b->rest_wet;
   if (in_water > 0) {
     float slip = ww_v3_dot(body->vel, side);
     ww_body_force(body, ww_v3_scale(side, -slip * d->keel * in_water));

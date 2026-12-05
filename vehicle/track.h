@@ -160,6 +160,7 @@ typedef struct ww_track_spec {
   int npieces;
   float hw0;       /* half width at the start */
   bool circuit;    /* closes on itself (laps) */
+  float gravity;   /* m/s^2 the game's karts fall at, for a jump's arc: 0 is 20, kart.h's WW_KART_GRAVITY */
   float start_len; /* the straight the grid sits on is the first piece; unused */
   const ww_branch_spec *branches;
   int nbranches;

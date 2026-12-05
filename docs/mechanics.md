@@ -28,9 +28,10 @@ State: built, next, or later.
 | vehicle | `boat` | a powered hull: propeller, rudder, keel, hull drag | new | built |
 | vehicle | `track` | a course from a piece list: one sample per metre, closed circuits, branches, jumps | cartwheel racer | built |
 | vehicle | `car` | wheeled vehicles: raycast suspension, friction circle tyres, handbrake | cartwheel vehicle3d | built |
-| vehicle | `kart` | arcade handling: drift charge, boost, slipstream, rocket start, surface grip | cartwheel racer | next |
-| vehicle | `race` | laps, checkpoints, ranks, catch up, ghosts | cartwheel racer | next |
-| ai | `driver` | AI racers: corner speed from curvature, skill levels, the same input a person gives | cartwheel racer | next |
+| vehicle | `kart` | arcade handling: drift charge, boost, slipstream, rocket start, surface grip | cartwheel racer | built |
+| vehicle | `race` | laps, ranks, catch up, the road as ground | cartwheel racer | built |
+| vehicle | `ghost` | best lap ghosts | cartwheel racer | later |
+| ai | `driver` | AI racers: corner speed from curvature, skill levels, the same input a person gives (main road; branches later) | cartwheel racer | built |
 | juice | `hit` | hit stop, punch, shake, sparks and rumble scaled by impact; slow motion | our games | built |
 | ai | `skill` | a skill profile with reaction delay (a perception ring) | our games | built |
 | ai | `utility`, `token` | a utility scorer with stickiness and job reservation, attack tokens | our games | built |

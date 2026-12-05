@@ -16,7 +16,8 @@
 
 #define DEG (3.14159265f / 180.0f)
 #define TWO_PI 6.2831853f
-#define TRACK_G 20.0f /* must match the sim's gravity: the arc of a jump */
+/* the game's gravity for a jump's arc, set from the spec as a build starts (every walk is inside ww_track_build) */
+static float TRACK_G = 20.0f;
 int ww_track_debug; /* the host-side track tool sets it: print the closing solve */
 #define MAX_PIECES 256
 #define MAX_SAMPLES 16384
@@ -535,6 +536,7 @@ static bool close_walk(ww_piece *p, int np, const char *name, const walk_start *
 static bool build_branch(ww_track *t, const ww_branch_spec *bs);
 
 bool ww_track_build(ww_track *t, const ww_track_spec *spec) {
+  TRACK_G = spec && spec->gravity > 0 ? spec->gravity : 20.0f;
   memset(t, 0, sizeof *t);
   if (!spec || !spec->npieces) return false;
   ww_piece p[MAX_PIECES];

@@ -14,9 +14,12 @@ void ww_waves_prepare(const ww_waves *w, double t, ww_wave_eval *e) {
   float msx = e->mask_sx, msz = e->mask_sz, shelter[WW_WAVES_MAX];
   memcpy(shelter, e->shelter, sizeof shelter);
   memset(e, 0, sizeof *e);
-  /* the shelter mask is the caller's, kept across prepares */
-  e->mask = mask, e->mask_nx = mnx, e->mask_nz = mnz, e->mask_sx = msx, e->mask_sz = msz;
-  memcpy(e->shelter, shelter, sizeof shelter);
+  /* the shelter mask is the caller's, kept across prepares; one too small to read is no mask */
+  if (mask && mnx >= 1 && mnz >= 1) {
+    e->mask = mask, e->mask_nx = mnx, e->mask_nz = mnz;
+    e->mask_sx = msx > 0.01f ? msx : 0.01f, e->mask_sz = msz > 0.01f ? msz : 0.01f;
+  }
+  for (int i = 0; i < WW_WAVES_MAX; i++) e->shelter[i] = shelter[i] < 0 ? 0 : shelter[i] > 1 ? 1 : shelter[i];
   int n = 0;
   for (int i = 0; i < w->count && i < WW_WAVES_MAX; i++)
     if (w->wave[i].wavelength > 0 && w->wave[i].amplitude != 0) n++;

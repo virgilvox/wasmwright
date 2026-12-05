@@ -11,9 +11,12 @@ void ww_buoy_box(ww_buoy *b, ww_v3 s) {
   b->volume = s.x * s.y * s.z;
   b->probe_depth = s.y * 0.25f > 0.01f ? s.y * 0.25f : 0.01f;
   b->density = 1000;
-  b->linear_drag = 60;
+  /* cartwheel's 60 and 40 suit small props; scaled with the volume, a crate a metre across settles in a few
+   * seconds instead of bobbing for twenty */
+  float v = b->volume > 0.25f ? b->volume : 0.25f;
+  b->linear_drag = 240 * v;
   b->flat_drag = 1;
-  b->angular_drag = 40;
+  b->angular_drag = 160 * v;
   b->splash = b->wake = 1;
 }
 

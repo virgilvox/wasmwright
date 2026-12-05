@@ -46,7 +46,7 @@ ww_hit_fx ww_juice_hit(ww_juice *j, int band, ww_v3 at, ww_v3 dir, const int *ac
   j->shake_amp += b->shake * j->comfort.shake;
   if (j->shake_amp > j->shake_clamp) j->shake_amp = j->shake_clamp;
   ww_v3 d = ww_v3_norm(ww_v3_(dir.x, 0, dir.z));
-  j->punch = ww_v3_scale(d, b->punch);
+  j->punch = ww_v3_scale(d, b->punch * (j->comfort.shake < 1 ? j->comfort.shake : 1)); /* a kick is a shake too */
   j->punch_t = 0;
   float fl = b->flash * j->comfort.flash;
   if (fl > j->flash) j->flash = fl;

@@ -2,7 +2,8 @@
  * sqrt only, which IEEE makes exact on every target (compile with
  * -ffp-contract=off), so a sim that uses these instead of libm's sinf or expf
  * gives identical results in a browser, on desktop and on the station.
- * Accuracy is a few ulp. Lifted from cartwheel-engine (MIT, see NOTICE). */
+ * sin, cos, exp, ln and atan are within about 2.5 ulp; pow, built on exp and ln,
+ * within about 20. Lifted from cartwheel-engine (MIT, see NOTICE). */
 #ifndef WW_DMATH_H
 #define WW_DMATH_H
 

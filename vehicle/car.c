@@ -3,6 +3,7 @@
  * then suspension, then the tyres as a few sequential impulse iterations. */
 #include "car.h"
 #include "dmath.h"
+#include "ww.h"
 #include <string.h>
 
 #define TYRE_ITERATIONS 4
@@ -29,6 +30,11 @@ void ww_car_init(ww_car *c, ww_body *body, const ww_car_def *def, ww_car_ground 
   memset(c, 0, sizeof *c);
   c->body = body;
   c->def = *def;
+  if (c->def.wheel_count < 0) c->def.wheel_count = 0;
+  if (c->def.wheel_count > WW_CAR_WHEELS) {
+    ww_log("car: %d wheels, %d at most; the rest are left off", c->def.wheel_count, WW_CAR_WHEELS);
+    c->def.wheel_count = WW_CAR_WHEELS;
+  }
   c->ground = ground;
   c->user = user;
   for (int i = 0; i < c->def.wheel_count; i++) {

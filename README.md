@@ -8,7 +8,7 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 
 | Path | What | Lifted from |
 | --- | --- | --- |
-| `core/rng.h`, `core/rng.c` | seeded random streams by name (mulberry32, the same numbers as the jsgame templates' `sim.js`) | new |
+| `core/rng.h`, `core/rng.c` | seeded random streams by name (mulberry32: with no name, the same 32 bit words as the jsgame templates' `sim.js`) | new |
 | `core/step.h`, `core/step.c` | a fixed 1/60 s step clock with timers in step time | new |
 | `core/dmath.h`, `core/dmath.c` | deterministic sin, cos, atan2, exp, log, pow and easing: identical results on every host | cartwheel-engine |
 | `core/v3.h` | the small vector and quaternion math the sim modules share | new |
@@ -22,6 +22,9 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `ai/skill.h`, `ai/skill.c` | CPU difficulty as numbers (react, block, dodge, aggression, combo, punish, aim) with blends, and a perception ring so a bot sees the world late | our brawlers and bot games |
 | `ai/utility.h`, `ai/utility.c` | a brain that scores every goal and picks the best, with stickiness, job reservation and staggered thinks | our bot games |
 | `ai/token.h`, `ai/token.c` | attack tokens: a crowd takes turns, a few swinging at once | KEYHOLDER |
+| `vehicle/kart.h`, `vehicle/kart.c` | arcade kart handling on `car`: drift charge levels and release boosts, slipstream, close pass boosts, rocket starts, surface grip, road gravity through loops, arcade stability; six karts as data | cartwheel racer |
+| `vehicle/race.h`, `vehicle/race.c` | a race on a track: progress, laps, best lap, finish, places, catch up, the road under each kart, the road as ground | cartwheel racer |
+| `ai/driver.h`, `ai/driver.c` | CPU racers that send a person's input: a drifting lane, look ahead steering, corner speed from curvature, drifting by skill, start lights, stuck recovery | cartwheel racer |
 | `vehicle/boat.h`, `vehicle/boat.c` | a powered hull: propeller that only pushes in the water, rudder by flow, keel, hull drag set from a top speed | new |
 | `core/ww.h`, `core/log.c` | `ww_log`, printf-style lines to the host's `wc_log` | SMALL PARTS `ds_log` |
 | `hud/cv.h`, `hud/cv.cpp` | an HTML canvas 2D context in C over canvas_ity, blending in sRGB as browsers do | identical in five games |

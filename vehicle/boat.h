@@ -15,7 +15,7 @@ typedef struct {
   float mass;          /* kg */
   float thrust;        /* N at full throttle */
   float top_speed;     /* m/s flat out on calm water: sets the hull's drag */
-  float draft;         /* share of the hull's height under water at rest, 0..1 */
+  float draft;         /* share of the hull's height under water at rest, 0.1 .. 0.9 */
   float reverse;       /* share of thrust going astern, 0..1 */
   float boost;         /* thrust times this while boosting */
   float rudder;        /* N of side force per m/s of forward speed at full lock */
@@ -26,7 +26,7 @@ typedef struct {
 
 typedef struct {
   float throttle;      /* -1 astern .. 1 full ahead */
-  float steer;         /* -1 left .. 1 right */
+  float steer;         /* -1 left .. 1 right (right of a bow heading +z is -x) */
   int boost;
 } ww_boat_input;
 
@@ -36,6 +36,7 @@ typedef struct {
   ww_buoy buoy;
   int prop_wet;        /* the propeller was in the water last step */
   float speed;         /* forward speed last step, m/s */
+  float rest_wet;      /* the probes' wet share floating at rest (from the def's draft) */
 } ww_boat;
 
 /* a runabout: 4.5 m, 600 kg, 16 m/s flat out */

@@ -18,6 +18,8 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `water/ripples.h`, `water/ripples.c` | wakes, splashes and rain on a height field that follows the player, asleep when flat | cartwheel-engine |
 | `vehicle/track.h`, `vehicle/track.c` | a course from a piece list (straights, banked turns, loops, corkscrews, jumps, forks), a sample a metre, circuits closed by a solve; locate a point, curvature for AI | cartwheel racer |
 | `vehicle/car.h`, `vehicle/car.c` | wheeled vehicles on a `ww_body`: raycast suspension, a friction circle tyre that carves and drifts, handbrake; the ground is the game's | cartwheel vehicle3d |
+| `juice/hit.h`, `juice/hit.c` | hit feel from one band table: scoped hit stop, camera punch and shake, flash, sparks and rumble counts, slow motion; scaled by comfort settings | our brawlers |
+| `ai/skill.h`, `ai/skill.c` | CPU difficulty as numbers (react, block, dodge, aggression, combo, punish, aim) with blends, and a perception ring so a bot sees the world late | our brawlers and bot games |
 | `vehicle/boat.h`, `vehicle/boat.c` | a powered hull: propeller that only pushes in the water, rudder by flow, keel, hull drag set from a top speed | new |
 | `core/ww.h`, `core/log.c` | `ww_log`, printf-style lines to the host's `wc_log` | SMALL PARTS `ds_log` |
 | `hud/cv.h`, `hud/cv.cpp` | an HTML canvas 2D context in C over canvas_ity, blending in sRGB as browsers do | identical in five games |
@@ -27,7 +29,7 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `three/three.c.patch` | the three.c patch: 16 lights per type, hex light counts in state names | identical in three games |
 | `web/host-bundle.js` | wasmcart's web host, bundled for the one-file player page | identical in four games |
 | `third_party/canvas_ity/` | canvas_ity 1.00 by Andrew Kensler (ISC) | |
-| `tools/shot.mjs` | the headless rig: plays a cart in wasmcart's Node host on native GL with a seeded input script (pads, keys, mouse) and writes PNG frames, WAVs and saves; run from the game's folder | six copies merged; SMALL PARTS plus KEYHOLDER's mouse codes and COFFEE & KILL's pointer |
+| `tools/shot.mjs` | the headless rig: plays a cart in wasmcart's Node host on native GL with a seeded input script (pads, keys, mouse) and writes PNG frames, WAVs and saves; run from the game's folder | six copies merged; SMALL PARTS plus KEYHOLDER's mouse codes and pointer input |
 | `tools/lint.mjs` | the house writing rules: no em dashes, no double hyphen as a dash, no emoji | new |
 
 ## Using it in a game's build

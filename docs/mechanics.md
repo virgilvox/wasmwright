@@ -31,8 +31,9 @@ State: built, next, or later.
 | vehicle | `kart` | arcade handling: drift charge, boost, slipstream, rocket start, surface grip | cartwheel racer | next |
 | vehicle | `race` | laps, checkpoints, ranks, catch up, ghosts | cartwheel racer | next |
 | ai | `driver` | AI racers: corner speed from curvature, skill levels, the same input a person gives | cartwheel racer | next |
-| juice | `hit`, `time` | hit stop, punch, shake, sparks and rumble scaled by impact; slow motion | our games | next |
-| ai | `skill`, `utility`, `token` | a skill profile with reaction delay, a utility scorer with stickiness, attack tokens | our games | next |
+| juice | `hit` | hit stop, punch, shake, sparks and rumble scaled by impact; slow motion | our games | built |
+| ai | `skill` | a skill profile with reaction delay (a perception ring) | our games | built |
+| ai | `utility`, `token` | a utility scorer with stickiness, attack tokens | our games | next |
 | fight | `move`, `core`, `special`, `match` | move tables, hits, guard, parry, dodge, combos, meter, rounds | KEYHOLDER and our brawlers | later |
 | meta | `roster`, `bracket`, `ladder`, `rank` | rosters, tournaments, ladders, scores and records | our games | later |
 | play | `seats`, `mover`, `minigame` | drop in seats with bot fill, a character mover, a minigame interface | our games | later |

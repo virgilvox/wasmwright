@@ -33,7 +33,7 @@ State: built, next, or later.
 | ai | `driver` | AI racers: corner speed from curvature, skill levels, the same input a person gives | cartwheel racer | next |
 | juice | `hit` | hit stop, punch, shake, sparks and rumble scaled by impact; slow motion | our games | built |
 | ai | `skill` | a skill profile with reaction delay (a perception ring) | our games | built |
-| ai | `utility`, `token` | a utility scorer with stickiness, attack tokens | our games | next |
+| ai | `utility`, `token` | a utility scorer with stickiness and job reservation, attack tokens | our games | built |
 | fight | `move`, `core`, `special`, `match` | move tables, hits, guard, parry, dodge, combos, meter, rounds | KEYHOLDER and our brawlers | later |
 | meta | `roster`, `bracket`, `ladder`, `rank` | rosters, tournaments, ladders, scores and records | our games | later |
 | play | `seats`, `mover`, `minigame` | drop in seats with bot fill, a character mover, a minigame interface | our games | later |

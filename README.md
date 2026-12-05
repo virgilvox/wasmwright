@@ -2,7 +2,7 @@
 
 The shared kit our wasmcart games are built on: C99 on three.c, built with emscripten, packed as wasmcarts. A wright is a maker, so this is the workshop the carts come out of.
 
-Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a tag, and builds its modules beside its own. A game extends it by registering things at init, never by editing a wasmwright header. The plan, the order of work and the evidence behind it are in `docs/plan.md`.
+Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a tag, and builds its modules beside its own. A game extends it by registering things at init, never by editing a wasmwright header. The plan and the order of work are in `docs/plan.md`; the mechanics a game can pull in, where each comes from and what is built, are in `docs/mechanics.md`.
 
 ## What is in it
 

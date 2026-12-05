@@ -18,6 +18,7 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `three/three.c.patch` | the three.c patch: 16 lights per type, hex light counts in state names | identical in three games |
 | `web/host-bundle.js` | wasmcart's web host, bundled for the one-file player page | identical in four games |
 | `third_party/canvas_ity/` | canvas_ity 1.00 by Andrew Kensler (ISC) | |
+| `tools/shot.mjs` | the headless rig: plays a cart in wasmcart's Node host on native GL with a seeded input script (pads, keys, mouse) and writes PNG frames, WAVs and saves; run from the game's folder | six copies merged; SMALL PARTS plus KEYHOLDER's mouse codes and COFFEE & KILL's pointer |
 | `tools/lint.mjs` | the house writing rules: no em dashes, no double hyphen as a dash, no emoji | new |
 
 ## Using it in a game's build

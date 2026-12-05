@@ -8,6 +8,8 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 
 | Path | What | Lifted from |
 | --- | --- | --- |
+| `core/rng.h`, `core/rng.c` | seeded random streams by name (mulberry32, the same numbers as the jsgame templates' `sim.js`) | new |
+| `core/step.h`, `core/step.c` | a fixed 1/60 s step clock with timers in step time | new |
 | `core/ww.h`, `core/log.c` | `ww_log`, printf-style lines to the host's `wc_log` | SMALL PARTS `ds_log` |
 | `hud/cv.h`, `hud/cv.cpp` | an HTML canvas 2D context in C over canvas_ity, blending in sRGB as browsers do | identical in five games |
 | `gfx/batch.h`, `gfx/batch.c` | static batching: static opaque meshes that share a material merge into one draw | identical in three games |
@@ -30,6 +32,10 @@ git -C "$THREE" apply "$WW/three/three.c.patch"
 ```
 
 `node third_party/wasmwright/tools/lint.mjs src README.md` checks a game's words.
+
+## Tests
+
+`tests/run.sh` builds each `tests/*_test.c` natively with the system C compiler (address and undefined behaviour sanitizers on) and runs it. Pure modules (simulation, rules, AI) are tested there; anything that draws is checked with the shot rig in a game.
 
 ## How a step is checked
 

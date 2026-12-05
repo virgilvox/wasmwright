@@ -1,0 +1,11 @@
+wasmwright includes code lifted from these projects. Each file that does says
+so at its top.
+
+cartwheel-engine
+  https://github.com/monteslu/cartwheel-engine
+  Copyright (c) 2026 Luis Montes
+  MIT License
+
+canvas_ity
+  Copyright (c) 2022 Andrew Kensler
+  ISC License (in third_party/canvas_ity/canvas_ity.hpp)

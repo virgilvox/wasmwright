@@ -15,7 +15,7 @@ for t in "$ROOT"/tests/*_test.c; do
   srcs="$(sed -n '1s|^// sources: ||p' "$t")"
   inc=""; for d in "$ROOT"/*/; do inc="$inc -I $d"; done
   # shellcheck disable=SC2086
-  cc -std=c99 -O1 -Wall -Wextra -Wshadow -Werror -fsanitize=address,undefined -I "$ROOT/core" $inc \
+  cc -std=c99 -O1 -ffp-contract=off -D_DEFAULT_SOURCE -Wall -Wextra -Wshadow -Werror -fsanitize=address,undefined -I "$ROOT/core" $inc \
     "$t" "$ROOT/tests/native_log.c" $(for s in $srcs; do echo "$ROOT/$s"; done) -lm -o "$OUT/$name"
   "$OUT/$name" || fail=1
 done

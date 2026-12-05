@@ -21,6 +21,10 @@ void ww_body_box(ww_body *b, float mass, ww_v3 size);
 void ww_body_force_at(ww_body *b, ww_v3 force, ww_v3 point);
 void ww_body_force(ww_body *b, ww_v3 force);
 void ww_body_torque(ww_body *b, ww_v3 torque);
+/* an impulse (N s) through a world point, applied to the velocities at once (a tyre solver's rows) */
+void ww_body_impulse_at(ww_body *b, ww_v3 impulse, ww_v3 point);
+/* how hard the body resists an impulse along unit d at a world point: 1 / effective mass */
+float ww_body_inv_k(const ww_body *b, ww_v3 point, ww_v3 d);
 /* the velocity of a world point on the body */
 ww_v3 ww_body_point_velocity(const ww_body *b, ww_v3 point);
 /* a body-space point in the world */

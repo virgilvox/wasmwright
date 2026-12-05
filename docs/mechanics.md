@@ -26,7 +26,8 @@ State: built, next, or later.
 | physics | `body` | a rigid body with forces at points | new | built |
 | water | `waves`, `buoy`, `ripples` | Gerstner waves, buoyancy probes, wakes and splashes | cartwheel | built |
 | vehicle | `boat` | a powered hull: propeller, rudder, keel, hull drag | new | built |
-| vehicle | `track` | a course from a piece list: one sample per metre, closed circuits, branches, jumps | cartwheel racer | next |
+| vehicle | `track` | a course from a piece list: one sample per metre, closed circuits, branches, jumps | cartwheel racer | built |
+| vehicle | `car` | wheeled vehicles: raycast suspension, friction circle tyres, handbrake | cartwheel vehicle3d | built |
 | vehicle | `kart` | arcade handling: drift charge, boost, slipstream, rocket start, surface grip | cartwheel racer | next |
 | vehicle | `race` | laps, checkpoints, ranks, catch up, ghosts | cartwheel racer | next |
 | ai | `driver` | AI racers: corner speed from curvature, skill levels, the same input a person gives | cartwheel racer | next |

@@ -18,6 +18,25 @@ void ww_body_force_at(ww_body *b, ww_v3 f, ww_v3 p) {
   b->torque = ww_v3_add(b->torque, ww_v3_cross(ww_v3_sub(p, b->pos), f));
 }
 
+/* the inverse inertia applied to a world vector: in the body's space the inertia is diagonal */
+static ww_v3 inv_inertia(const ww_body *b, ww_v3 v) {
+  ww_v3 l = ww_quat_unrotate(b->rot, v);
+  l = ww_v3_(l.x / b->inertia.x, l.y / b->inertia.y, l.z / b->inertia.z);
+  return ww_quat_rotate(b->rot, l);
+}
+
+void ww_body_impulse_at(ww_body *b, ww_v3 j, ww_v3 p) {
+  if (b->mass <= 0) return;
+  b->vel = ww_v3_mad(b->vel, j, 1.0f / b->mass);
+  b->angvel = ww_v3_add(b->angvel, inv_inertia(b, ww_v3_cross(ww_v3_sub(p, b->pos), j)));
+}
+
+float ww_body_inv_k(const ww_body *b, ww_v3 p, ww_v3 d) {
+  if (b->mass <= 0) return 0;
+  ww_v3 rd = ww_v3_cross(ww_v3_sub(p, b->pos), d);
+  return 1.0f / b->mass + ww_v3_dot(rd, inv_inertia(b, rd));
+}
+
 ww_v3 ww_body_point_velocity(const ww_body *b, ww_v3 p) {
   return ww_v3_add(b->vel, ww_v3_cross(b->angvel, ww_v3_sub(p, b->pos)));
 }

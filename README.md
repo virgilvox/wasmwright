@@ -16,6 +16,8 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `water/waves.h`, `water/waves.c` | up to four Gerstner waves: height, normal and the water's own velocity anywhere, any time | cartwheel-engine |
 | `water/buoy.h`, `water/buoy.c` | buoyancy probes: a body rides the swell, tips on crests, settles at its draft; splashes and wakes | cartwheel-engine |
 | `water/ripples.h`, `water/ripples.c` | wakes, splashes and rain on a height field that follows the player, asleep when flat | cartwheel-engine |
+| `vehicle/track.h`, `vehicle/track.c` | a course from a piece list (straights, banked turns, loops, corkscrews, jumps, forks), a sample a metre, circuits closed by a solve; locate a point, curvature for AI | cartwheel racer |
+| `vehicle/car.h`, `vehicle/car.c` | wheeled vehicles on a `ww_body`: raycast suspension, a friction circle tyre that carves and drifts, handbrake; the ground is the game's | cartwheel vehicle3d |
 | `vehicle/boat.h`, `vehicle/boat.c` | a powered hull: propeller that only pushes in the water, rudder by flow, keel, hull drag set from a top speed | new |
 | `core/ww.h`, `core/log.c` | `ww_log`, printf-style lines to the host's `wc_log` | SMALL PARTS `ds_log` |
 | `hud/cv.h`, `hud/cv.cpp` | an HTML canvas 2D context in C over canvas_ity, blending in sRGB as browsers do | identical in five games |

@@ -25,6 +25,8 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `vehicle/kart.h`, `vehicle/kart.c` | arcade kart handling on `car`: drift charge levels and release boosts, slipstream, close pass boosts, rocket starts, surface grip, road gravity through loops, arcade stability; six karts as data | cartwheel racer |
 | `vehicle/race.h`, `vehicle/race.c` | a race on a track: progress, laps, best lap, finish, places, catch up, the road under each kart, the road as ground | cartwheel racer |
 | `ai/driver.h`, `ai/driver.c` | CPU racers that send a person's input: a drifting lane, look ahead steering, corner speed from curvature, drifting by skill, start lights, stuck recovery | cartwheel racer |
+| `fight/move.h`, `fight/move.c` | attacks as data: clip windows (hit, cancel), damage, stun, knockback, reach and arc, lunge, meter, chains by `next`; movesets with light, heavy and kick openers; COFFEE & KILL's sword | KEYHOLDER, COFFEE & KILL |
+| `fight/core.h`, `fight/core.c` | a fighter's clock and every blow: buffered presses into chains, a front guard with chip that never kills, parry, a guard pool that breaks, dodges with i-frames and perfect dodges, flinch armour and blows in a row that hurt less, meter, combos; two rule presets | KEYHOLDER, COFFEE & KILL |
 | `vehicle/boat.h`, `vehicle/boat.c` | a powered hull: propeller that only pushes in the water, rudder by flow, keel, hull drag set from a top speed | new |
 | `core/ww.h`, `core/log.c` | `ww_log`, printf-style lines to the host's `wc_log` | SMALL PARTS `ds_log` |
 | `hud/cv.h`, `hud/cv.cpp` | an HTML canvas 2D context in C over canvas_ity, blending in sRGB as browsers do | identical in five games |

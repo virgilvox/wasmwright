@@ -23,6 +23,9 @@ typedef struct {
   float flat_drag;     /* share of that drag along the surface (x, z), 0..1; 1: the same every way (ww_buoy_box
                         * sets 1; a ww_buoy filled by hand with it zero has no drag along the surface). A powered
                         * hull sets it 0 and brings its own keel and hull drag. */
+  ww_v3 drag_area;     /* quadratic drag: coefficient times projected area, m^2, per body axis, shared by all probes,
+                        * against the flow through the water (cartwheel's drag_area); zero or less turns an axis off.
+                        * A hull's linear drag damps it at rest; this is what holds it back at speed */
   float angular_drag;  /* N m per rad/s, times the wet share */
   float splash, wake;  /* how much of each the body makes; 0: none */
   float submerged;     /* the wet share last step, 0..1 (read only) */

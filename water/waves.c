@@ -111,3 +111,35 @@ float ww_waves_height(const ww_wave_eval *e, float x, float z) {
   ww_waves_sample(e, x, z, &s);
   return s.height;
 }
+
+ww_waves ww_waves_wind(float wind, float heading_deg, float fetch) {
+  ww_waves w;
+  memset(&w, 0, sizeof w);
+  w.speed = 1;
+  if (!(wind > 0 && wind <= 100 && fetch > 0 && fetch <= 1e7f && isfinite(heading_deg))) return w;
+  /* fetch limited significant height and peak length; a k^-3 spectrum integrated over log bands keeps the total
+   * variance, so the four waves together are as tall as the sea they stand for */
+  float scale = wind * wind / 9.81f;
+  if (scale < 1e-5f) return w;
+  float reach = fetch / scale;
+  float hs = scale * fminf(0.21f, 0.0016f * sqrtf(reach));
+  float peak = scale * fminf(8, 0.012f * ww_pow(reach, 0.66f));
+  static const float spread[4] = { -9, 14, -27, 39 };
+  float energy[4] = { 0 }, sum = 0;
+  for (int i = 0; i < 4; i++) {
+    float moment = 0;
+    for (int j = 0; j < 12; j++) {
+      float k = 0.55f * ww_pow(2, (float)i + ((float)j + 0.5f) / 12);
+      float e = ww_exp(-1.25f / (k * k)) / (k * k);
+      energy[i] += e;
+      moment += k * e;
+    }
+    sum += energy[i];
+    w.wave[i].direction_deg = heading_deg + spread[i];
+    w.wave[i].wavelength = peak * energy[i] / moment;
+    w.wave[i].steepness = 0.46f;
+  }
+  for (int i = 0; i < 4; i++) w.wave[i].amplitude = hs * sqrtf(energy[i] / (8 * sum));
+  w.count = 4;
+  return w;
+}

@@ -1,6 +1,7 @@
 /* buoy.c: buoyancy probes (buoy.h). Lifted from cartwheel-engine
  * src/water/buoyancy.c (MIT, Luis Montes; see NOTICE). */
 #include "buoy.h"
+#include <math.h>
 #include <string.h>
 
 void ww_buoy_box(ww_buoy *b, ww_v3 s) {
@@ -20,11 +21,20 @@ void ww_buoy_box(ww_buoy *b, ww_v3 s) {
   b->splash = b->wake = 1;
 }
 
+/* quadratic drag along one body axis, solved against this step so a large area never reverses the flow */
+static float pressure(float speed, float area, float scale, float dt_mass) {
+  if (!(area > 0)) return 0;
+  float k = scale * area * fabsf(speed);
+  return -speed * (k / (1 + k * dt_mass));
+}
+
 void ww_buoy_apply(ww_buoy *b, ww_body *body, const ww_wave_eval *waves, float gravity, ww_ripples *rip, float dt) {
   float was = b->submerged;
   b->submerged = 0;
   if (!b->count) return;
   float share = b->density * gravity * b->volume / (float)b->count;
+  int quad = b->drag_area.x > 0 || b->drag_area.y > 0 || b->drag_area.z > 0;
+  float dt_mass = quad && body->mass > 0 ? dt * (float)b->count / body->mass : 0;
   float wet_sum = 0;
   for (int i = 0; i < b->count; i++) {
     ww_v3 p = ww_body_to_world(body, b->probe[i]);
@@ -38,7 +48,16 @@ void ww_buoy_apply(ww_buoy *b, ww_body *body, const ww_wave_eval *waves, float g
     ww_v3 pv = ww_v3_sub(ww_body_point_velocity(body, p), ww_v3_(s.velocity[0], s.velocity[1], s.velocity[2]));
     float k = b->linear_drag * wet;
     float kf = k * b->flat_drag;
-    ww_body_force_at(body, ww_v3_(-pv.x * kf, share * wet - pv.y * k, -pv.z * kf), p);
+    ww_v3 f = ww_v3_(-pv.x * kf, share * wet - pv.y * k, -pv.z * kf);
+    if (quad) {
+      ww_v3 local = ww_quat_unrotate(body->rot, pv);
+      float scale = 0.5f * b->density * wet / (float)b->count;
+      ww_v3 drag = ww_v3_(pressure(local.x, b->drag_area.x, scale, dt_mass),
+                          pressure(local.y, b->drag_area.y, scale, dt_mass),
+                          pressure(local.z, b->drag_area.z, scale, dt_mass));
+      f = ww_v3_add(f, ww_quat_rotate(body->rot, drag));
+    }
+    ww_body_force_at(body, f, p);
   }
   b->submerged = wet_sum / (float)b->count;
   if (b->submerged > 0) ww_body_torque(body, ww_v3_scale(body->angvel, -b->angular_drag * b->submerged));

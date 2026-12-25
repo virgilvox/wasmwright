@@ -46,6 +46,10 @@ typedef struct {
 /* prepare the waves at time t (seconds); the phases are reduced in double, so a long session stays
  * exact. Zero e once before the first prepare (ww_wave_eval e = {0}); the shelter mask set on it
  * stays across prepares. */
+/* a sea raised by the wind: four bands of a fetch limited spectrum, so a game sets its water from one wind speed
+ * (m/s, up to 100), the way it blows (degrees, as direction_deg) and the open water it has crossed (metres).
+ * No wind or a value out of range gives calm water. Ported from cartwheel-engine's cw_water_wind_spectrum (MIT) */
+ww_waves ww_waves_wind(float wind, float heading_deg, float fetch);
 void ww_waves_prepare(const ww_waves *w, double t, ww_wave_eval *e);
 /* where the surface point that rests at (x0, z0) has moved to, its normal and velocity (either may be NULL) */
 void ww_waves_displace(const ww_wave_eval *e, float x0, float z0, float out[3], float normal[3], float velocity[3]);

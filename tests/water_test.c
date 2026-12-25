@@ -1,6 +1,7 @@
 // sources: core/dmath.c water/waves.c water/ripples.c water/buoy.c physics/body.c
 #include "check.h"
 #include "buoy.h"
+#include <math.h>
 #include <string.h>
 
 /* a crate of the given density floating on a sea, stepped for seconds; its height */
@@ -21,6 +22,30 @@ static float float_box(float density, const ww_waves *sea, float seconds, ww_rip
   }
   if (submerged) *submerged = buoy.submerged;
   return b.pos.y;
+}
+
+/* a crate sliding at 5 m/s along calm water with only quadratic drag along the surface; its speed after a second */
+static float slide(ww_v3 area, float *lowest) {
+  ww_body b;
+  ww_v3 size = ww_v3_(1, 1, 1);
+  ww_body_box(&b, 400, size);
+  b.pos = ww_v3_(0, 0.25f, 0);
+  b.vel = ww_v3_(5, 0, 0);
+  ww_buoy buoy;
+  ww_buoy_box(&buoy, size);
+  buoy.flat_drag = 0;
+  buoy.drag_area = area;
+  ww_waves calm = { 0 };
+  ww_wave_eval e = { 0 };
+  ww_waves_prepare(&calm, 0, &e);
+  float dt = 1.0f / 60;
+  *lowest = b.vel.x;
+  for (int i = 0; i < 60; i++) {
+    ww_buoy_apply(&buoy, &b, &e, 9.81f, NULL, dt);
+    ww_body_step(&b, ww_v3_(0, -9.81f, 0), dt);
+    if (b.vel.x < *lowest) *lowest = b.vel.x;
+  }
+  return b.vel.x;
 }
 
 int main(void) {
@@ -76,5 +101,33 @@ int main(void) {
   ww_ripples_follow(&rip, 1, 0);
   CHECK_NEAR(ww_ripples_height(&rip, 2, 0), before, 1e-6);
   ww_ripples_free(&rip);
+
+  /* quadratic drag holds a crate back at speed; a huge area stops it within a step instead of blowing up (the tip
+   * the bottom probes give it leaves a few cm/s of rock, never a throw backwards) */
+  float low;
+  float free_slide = slide(ww_v3_(0, 0, 0), &low);
+  float dragged = slide(ww_v3_(1, 1, 1), &low);
+  CHECK_NEAR(free_slide, 5, 0.05);
+  CHECK(dragged < 4.0f && dragged > 0);
+  float stopped = slide(ww_v3_(1e6f, 1e6f, 1e6f), &low);
+  CHECK(low > -0.1f);
+  CHECK(fabsf(stopped) < 0.1f);
+
+  /* a wind sea: no wind is calm; four bands whose heights add up to the significant height; more wind, taller */
+  ww_waves still = ww_waves_wind(0, 0, 1e5f);
+  CHECK(still.count == 0);
+  ww_waves breeze = ww_waves_wind(8, 30, 1e5f), gale = ww_waves_wind(20, 30, 1e5f);
+  CHECK(breeze.count == 4);
+  float var = 0, hs_gale = 0;
+  for (int i = 0; i < 4; i++) {
+    CHECK(breeze.wave[i].wavelength > 0 && breeze.wave[i].amplitude > 0);
+    var += breeze.wave[i].amplitude * breeze.wave[i].amplitude;
+    hs_gale += gale.wave[i].amplitude * gale.wave[i].amplitude;
+  }
+  float scale = 8.0f * 8.0f / 9.81f, reach = 1e5f / scale;
+  float hs = scale * (0.0016f * sqrtf(reach) < 0.21f ? 0.0016f * sqrtf(reach) : 0.21f);
+  CHECK_NEAR(sqrtf(8 * var), hs, 1e-3);
+  CHECK(hs_gale > var);
+  CHECK(breeze.wave[0].direction_deg == 30 - 9);
   return check_done("water");
 }

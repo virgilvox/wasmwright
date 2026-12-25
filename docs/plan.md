@@ -8,7 +8,7 @@ wasmwright is the one copy. Each game takes it as a git submodule pinned to a ta
 
 - **Register, never edit.** A game adds its stages, models, sounds, moods, minigames, story ops and looks at init. Adding one never touches a wasmwright header, so closed enums and the `switch`es over them become string-keyed registries.
 - **Prefix and pair.** Every module is a `.c/.h` pair with the `ww_` prefix and includes only `core/ww.h` and its own header, never a game's.
-- **Shaped like cartwheel.** monteslu's cartwheel-engine (MIT, on three.c) already has a game shell, named input actions with `{jump}` prompts, shaped text and deterministic tests. It builds carts on Linux x64 only and moves fast, so wasmwright stays on emscripten and our patched three.c, but takes cartwheel's shape: named actions, `{action}` prompts, `init/update/draw` hooks, an engine-owned shell and save. Moving a game to cartwheel later is then a port, not a rewrite.
+- **Shaped like cartwheel.** monteslu's cartwheel-engine (MIT, on three.c) already has a game shell, named input actions with `{jump}` prompts, shaped text and deterministic tests. It builds carts with wasi-sdk (on Linux, macOS and Windows since v0.259) and moves fast, so wasmwright stays on emscripten and our patched three.c, but takes cartwheel's shape: named actions, `{action}` prompts, `init/update/draw` hooks, an engine-owned shell and save. Moving a game to cartwheel later is then a port, not a rewrite.
 - **Upstream first.** What belongs in three.c or wasmcart goes there (the animation mixer's fades and LoopOnce, a light count option in place of `three/three.c.patch`).
 
 ## Where it is going

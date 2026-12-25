@@ -35,11 +35,12 @@ Each game adds it as a git submodule at `third_party/wasmwright`, pinned to a ta
 | `gfx/batch.h`, `gfx/batch.c` | static batching: static opaque meshes that share a material merge into one draw | identical in three games |
 | `gfx/present.h`, `gfx/present.c` | the finished frame at the screen's size: the 16:9 output a host asks for (the station's 1920x1080), drawn up with a Catmull-Rom filter | identical in five games |
 | `gfx/look.h`, `gfx/look.c` | a game's own last pass (a PS1 dither, a PS2 bloom): the game gives the fragment shader, wasmwright draws it | SMALL PARTS and KEYHOLDER `present_retro` |
-| `three/three.c.patch` | the three.c patch: 16 lights per type, hex light counts in state names | identical in three games |
-| `web/host-bundle.js` | wasmcart's web host, bundled for the one-file player page | identical in four games |
+| `three/three.c.patch`, `three/three.c-0.187.patch` | the three.c patch: 16 lights per type, hex light counts in state names. `three.c.patch` is against v0.186.4 (bd2f28c), which the games pin; `three.c-0.187.patch` is the same change against v0.187.94 | identical in three games |
+| `web/host-bundle.js` | wasmcart's web host, bundled for the one-file player page; its first line names the wasmcart version (0.47.3) | identical in four games |
 | `third_party/canvas_ity/` | canvas_ity 1.00 by Andrew Kensler (ISC) | |
 | `tools/shot.mjs` | the headless rig: plays a cart in wasmcart's Node host on native GL with a seeded input script (pads, keys, mouse) and writes PNG frames, WAVs and saves; run from the game's folder | six copies merged; SMALL PARTS plus KEYHOLDER's mouse codes and COFFEE & KILL's pointer input |
 | `tools/lint.mjs` | the house writing rules: no em dashes, no double hyphen as a dash, no emoji | new |
+| `tools/host-bundle.mjs` | builds `web/host-bundle.js` from the wasmcart npm package at a version: `node tools/host-bundle.mjs 0.47.3` | new |
 
 ## Using it in a game's build
 

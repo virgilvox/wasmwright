@@ -5,7 +5,7 @@ wasmwright's mechanics are modules a game pulls in when it needs them: water and
 They come from three places:
 
 - **Our games** (KEYHOLDER, COFFEE & KILL, RED TAG RUMBLE, DO-OCRACY, YEEHAW YOKOZUNA, DROPSHOT, SMALL PARTS, RED WAKE, LOVE STORY), where a system was built more than once (hit feel, device prompts, mood music, objectives, seats and bot fill, a character mover, scores and ranks each exist in six or seven of them) or once and well (KEYHOLDER's director and attack tokens, SMALL PARTS' squads).
-- **cartwheel-engine** (MIT, Luis Montes): water, vehicle physics, a racer's handling, AI drivers and track builder, a bomber's rules, hex grids, a 2D platformer, rollback.
+- **cartwheel-engine** (MIT, Luis Montes): water (waves and buoyancy, and since v0.104 rivers with current probes, waterfalls, propeller jets and an FFT ocean), vehicle physics, a racer's handling, AI drivers and track builder, a bomber's rules, hex grids, a 2D platformer, rollback.
 - **The wasmcart Rust examples** (MIT, art CC0): Bumper Floe's ice and cracking floe, Lantern Links' putting, Hillfold's flock, Tetherline's rope, Zemeroth's tactics.
 
 ## Rules for a mechanic module

@@ -1,0 +1,63 @@
+diff --git a/src/renderer.c b/src/renderer.c
+index 2d9453b..189e2fb 100644
+--- a/src/renderer.c
++++ b/src/renderer.c
+@@ -149,7 +149,9 @@ typedef struct {
+ } texture_gl;
+ static uint32_t sampler_key(const t3_texture *t);
+ 
+-#define T3_MAX_LIGHTS 8 /* per type; more are ignored */
++#ifndef T3_MAX_LIGHTS
++#define T3_MAX_LIGHTS 16 /* per type; more are ignored (COFFEE & KILL: 16, the arena has 11 point lights) */
++#endif
+ typedef struct {
+   t3_color ambient;
+   int num_dir, num_point, num_spot, num_hemi, num_dir_shadows, num_spot_shadows, num_point_shadows;
+diff --git a/src/renderer_gen.inc b/src/renderer_gen.inc
+index af8bebc..3e605e2 100644
+--- a/src/renderer_gen.inc
++++ b/src/renderer_gen.inc
+@@ -78,7 +78,7 @@ static void gen_state_name(char *name, size_t cap, t3_gen_kind kind, uint64_t f,
+   for (int b = 0; b < (int)(sizeof feats / sizeof feats[0]) && n < (int)cap - 16; b++)
+     if (f & (1ull << b)) n += snprintf(name + n, cap - (size_t)n, "+%s", feats[b]);
+   if (gen_lit(kind))
+-    n += snprintf(name + n, cap - (size_t)n, "+l%d%d%d%d", want[0], want[1], want[2], want[3]);
++    n += snprintf(name + n, cap - (size_t)n, "+l%x%x%x%x", want[0], want[1], want[2], want[3]);
+   if (cast && (cast[0] != want[0] || cast[1] != want[1] || cast[2] != want[2]))
+     n += snprintf(name + n, cap - (size_t)n, "+s%d%d%d", cast[0], cast[1], cast[2]);
+   if (ies && n < (int)cap - 8) n += snprintf(name + n, cap - (size_t)n, "+ies%x", ies);
+diff --git a/tools/capture-core.mjs b/tools/capture-core.mjs
+index 8f55d25..273b634 100644
+--- a/tools/capture-core.mjs
++++ b/tools/capture-core.mjs
+@@ -207,7 +207,7 @@ function allStates() {
+ function parseState(stateName) {
+   const [kind, ...tokens] = stateName.split('+');
+   if (!(kind in KINDS)) throw new Error(`${stateName}: unknown material kind ${kind}`);
+-  const lightsTok = tokens.find((t) => /^l\d{4}$/.test(t));
++  const lightsTok = tokens.find((t) => /^l[0-9a-f]{4}$/.test(t));   // a hex digit per type (up to 15 lights)
+   const extTok = tokens.find((t) => /^x[a-z0-9_]+$/.test(t));
+   // sDPS: how many of each type's lights cast (the first ones in creation order:
+   // r187 orders a program's lights by object id); absent = all of them
+@@ -217,7 +217,7 @@ function parseState(stateName) {
+   const iesTok = tokens.find((t) => /^ies[0-9a-f]+$/.test(t));
+   const features = tokens.filter((t) => t !== lightsTok && t !== extTok && t !== castTok && t !== iesTok);
+   for (const f of features) if (!(f in FEATURES)) throw new Error(`${stateName}: unknown feature ${f}`);
+-  const lights = lightsTok ? lightsTok.slice(1).split('').map(Number) : LIT.has(kind) ? [1, 1, 0, 0] : kind === 'depth' ? [1, 0, 0, 0] : [0, 0, 0, 0];
++  const lights = lightsTok ? lightsTok.slice(1).split('').map((c) => parseInt(c, 16)) : LIT.has(kind) ? [1, 1, 0, 0] : kind === 'depth' ? [1, 0, 0, 0] : [0, 0, 0, 0];
+   if (kind === 'depth' && lightsTok) throw new Error(`${stateName}: the depth kind takes no light vector`);
+   const cast = castTok ? castTok.slice(1).split('').map(Number) : null;
+   if (cast && !features.includes('shadow')) throw new Error(`${stateName}: sDPS needs +shadow`);
+diff --git a/tools/gen-project-table.mjs b/tools/gen-project-table.mjs
+index efcde20..35bf850 100644
+--- a/tools/gen-project-table.mjs
++++ b/tools/gen-project-table.mjs
+@@ -65,7 +65,7 @@ function parse(st) {
+   let lights = null, cast = null;
+   const rest = [];
+   for (const t of toks) {
+-    if (/^l\d{4}$/.test(t)) lights = [...t.slice(1)].map(Number);
++    if (/^l[0-9a-f]{4}$/.test(t)) lights = [...t.slice(1)].map((c) => parseInt(c, 16));
+     else if (/^s\d{3}$/.test(t)) cast = [...t.slice(1)].map(Number);
+     else rest.push(t);
+   }

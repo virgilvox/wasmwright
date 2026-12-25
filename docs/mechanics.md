@@ -24,7 +24,7 @@ State: built, next, or later.
 | --- | --- | --- | --- | --- |
 | core | `dmath`, `rng`, `step`, `v3` | deterministic math, seeded streams, the fixed step clock, vectors | cartwheel, new | built |
 | physics | `body` | a rigid body with forces at points | new | built |
-| water | `waves`, `buoy`, `ripples` | Gerstner waves, buoyancy probes, wakes and splashes | cartwheel | built |
+| water | `waves`, `buoy`, `ripples` | Gerstner waves and a wind sea, buoyancy probes with quadratic drag, wakes and splashes | cartwheel | built |
 | vehicle | `boat` | a powered hull: propeller, rudder, keel, hull drag | new | built |
 | vehicle | `track` | a course from a piece list: one sample per metre, closed circuits, branches, jumps | cartwheel racer | built |
 | vehicle | `car` | wheeled vehicles: raycast suspension, friction circle tyres, handbrake | cartwheel vehicle3d | built |
